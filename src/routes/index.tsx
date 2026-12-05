@@ -405,17 +405,32 @@ function Home() {
                       <span key={mainCase.id} />
                     </div>
                   )}
-                  {mainCase.cover_image ? (
-                    <img
-                      key={mainCase.id}
-                      src={mainCase.cover_image}
-                      alt={mainCase.title}
-                      width={1288}
-                      height={926}
-                      loading="lazy"
-                      className="hp-case-swap"
-                    />
-                  ) : null}
+                  <div className="hp-case-viewport">
+                    {homeProjects.map((proj, idx) => {
+                      const prevIdx =
+                        (safeIdx - 1 + homeProjects.length) % homeProjects.length;
+                      const state =
+                        idx === safeIdx ? "active" : idx === prevIdx ? "prev" : "next";
+                      return (
+                        <div
+                          key={proj.id}
+                          className="hp-case-slide"
+                          data-state={state}
+                          aria-hidden={idx !== safeIdx}
+                        >
+                          {proj.cover_image ? (
+                            <img
+                              src={proj.cover_image}
+                              alt={proj.title}
+                              width={1288}
+                              height={926}
+                              loading={idx === 0 ? "eager" : "lazy"}
+                            />
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </Link>
 
                 {homeProjects.length > 1 && (
