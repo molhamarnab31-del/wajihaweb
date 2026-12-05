@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141C2B" />
+      <stop offset="100%" stop-color="#0B1019" />
+    </linearGradient>
+    <linearGradient id="blueRibbon" x1="36" y1="40" x2="96" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6AA2FF" />
+      <stop offset="100%" stop-color="#3B7BFF" />
+    </linearGradient>
+  </defs>
+  <!-- Dark navy rounded-square tile so white mark pops on Google Search & light tabs -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2" />
+
+  <!-- Crisp white isometric diamond frame -->
+  <polygon
+    points="64,18 110,64 64,110 18,64"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+    stroke-opacity="0.92"
+  />
+
+  <!-- Interlocking architectural W ribbon (blue back-stroke + white front-stroke) -->
+  <!-- Blue interlocking strokes -->
+  <path
+    d="M47 47 L64 78 L75 58 L84 74"
+    fill="none"
+    stroke="url(#blueRibbon)"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- White primary architectural W strokes -->
+  <path
+    d="M36 50 L49 78 L64 51 L79 78 L92 50"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Blue accent overlay on right inner fold for true interlocking depth -->
+  <path
+    d="M64 51 L79 78"
+    fill="none"
+    stroke="url(#blueRibbon)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+  />
+</svg>
