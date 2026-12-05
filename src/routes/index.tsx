@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
-import { ArrowUpLeft, Check, X } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { ArrowUpLeft, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { HeroShowcase } from "@/components/site/HeroShowcase";
@@ -157,6 +157,9 @@ function Home() {
   const [planType, setPlanType] = useState(PLANNER_TYPES[0]);
   const [planLang, setPlanLang] = useState(PLANNER_LANGS[1]);
   const [planExtras, setPlanExtras] = useState<string[]>([PLANNER_EXTRAS[1]]);
+  const [activeProject, setActiveProject] = useState(0);
+  const [workPaused, setWorkPaused] = useState(false);
+  const workTouchX = useRef<number | null>(null);
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".home-page");
@@ -203,8 +206,24 @@ function Home() {
   const plannerWaUrl = s?.whatsapp ? waLink(s.whatsapp, plannerMessage) : null;
 
   const featuredList = projects.filter((p) => p.is_featured);
-  const homeProjects = (featuredList.length ? featuredList : projects).slice(0, 3);
-  const [mainCase, ...restCases] = homeProjects;
+  const nonFeaturedList = projects.filter((p) => !p.is_featured);
+  const homeProjects = [...featuredList, ...nonFeaturedList];
+  const safeIdx = homeProjects.length ? activeProject % homeProjects.length : 0;
+  const mainCase = homeProjects[safeIdx];
+  const restCases = homeProjects.filter((_, idx) => idx !== safeIdx).slice(0, 4);
+
+  useEffect(() => {
+    if (homeProjects.length <= 1 || workPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveProject((prev) => (prev + 1) % homeProjects.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [homeProjects.length, workPaused]);
+
+  const stepProject = (delta: number) => {
+    if (homeProjects.length <= 1) return;
+    setActiveProject((prev) => (prev + delta + homeProjects.length) % homeProjects.length);
+  };
 
   const techs = Array.from(
     new Set(
@@ -337,40 +356,110 @@ function Home() {
           </div>
 
           {mainCase ? (
-            <article className="hp-case">
-              <Link
-                to="/projects/$slug"
-                params={{ slug: mainCase.slug }}
-                className="hp-case-media"
-                aria-label={`عرض مشروع ${mainCase.title}`}
-              >
-                <div className="hp-browser-bar" aria-hidden="true">
-                  <div className="hp-browser-dots">
-                    <i />
-                    <i />
-                    <i />
+            <article
+              className="hp-case"
+              onMouseEnter={() => setWorkPaused(true)}
+              onMouseLeave={() => setWorkPaused(false)}
+              onTouchStart={(e) => {
+                setWorkPaused(true);
+                workTouchX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                const startX = workTouchX.current;
+                workTouchX.current = null;
+                const endX = e.changedTouches[0]?.clientX ?? null;
+                if (startX !== null && endX !== null) {
+                  const diff = endX - startX;
+                  if (Math.abs(diff) > 40) stepProject(diff < 0 ? 1 : -1);
+                }
+                setWorkPaused(false);
+              }}
+            >
+              <div className="min-w-0">
+                <Link
+                  to="/projects/$slug"
+                  params={{ slug: mainCase.slug }}
+                  className="hp-case-media"
+                  aria-label={`عرض مشروع ${mainCase.title}`}
+                >
+                  <div className="hp-browser-bar" aria-hidden="true">
+                    <div className="hp-browser-dots">
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <span className="hp-browser-url">
+                      {mainCase.website_url
+                        ? mainCase.website_url.startsWith("/")
+                          ? `wajihaweb.com${mainCase.website_url.replace(/\/index\.html$/, "")}`
+                          : mainCase.website_url.replace(/^https?:\/\//, "").replace(/\/+$/, "")
+                        : `wajihaweb.com/projects/${mainCase.slug}`}
+                    </span>
+                    <span className="text-[11px] font-mono text-white/45">
+                      {String(safeIdx + 1).padStart(2, "0")}/
+                      {String(homeProjects.length).padStart(2, "0")}
+                    </span>
                   </div>
-                  <span className="hp-browser-url">
-                    {mainCase.website_url
-                      ? mainCase.website_url.replace(/^https?:\/\//, "")
-                      : `wajihaweb.com/projects/${mainCase.slug}`}
-                  </span>
-                  <span className="text-[11px] font-mono text-white/45">
-                    {String(1).padStart(2, "0")}/{String(homeProjects.length).padStart(2, "0")}
-                  </span>
-                </div>
-                {mainCase.cover_image ? (
-                  <img
-                    src={mainCase.cover_image}
-                    alt={mainCase.title}
-                    width={1288}
-                    height={926}
-                    loading="lazy"
-                  />
-                ) : null}
-              </Link>
+                  {homeProjects.length > 1 && !workPaused && (
+                    <div className="hp-case-progress" aria-hidden="true">
+                      <span key={mainCase.id} />
+                    </div>
+                  )}
+                  {mainCase.cover_image ? (
+                    <img
+                      key={mainCase.id}
+                      src={mainCase.cover_image}
+                      alt={mainCase.title}
+                      width={1288}
+                      height={926}
+                      loading="lazy"
+                      className="hp-case-swap"
+                    />
+                  ) : null}
+                </Link>
 
-              <div>
+                {homeProjects.length > 1 && (
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1.5" role="tablist" aria-label="التنقل بين المشاريع">
+                      {homeProjects.map((proj, idx) => (
+                        <button
+                          key={proj.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={idx === safeIdx}
+                          aria-label={`عرض ${proj.title}`}
+                          onClick={() => setActiveProject(idx)}
+                          className={`h-2 rounded-full transition-all ${
+                            idx === safeIdx
+                              ? "w-7 bg-[#4f8bff]"
+                              : "w-2 bg-white/20 hover:bg-white/45"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => stepProject(-1)}
+                        aria-label="المشروع السابق"
+                        className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-[#4f8bff]/60 hover:text-white"
+                      >
+                        <ChevronRight className="size-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => stepProject(1)}
+                        aria-label="المشروع التالي"
+                        className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-[#4f8bff]/60 hover:text-white"
+                      >
+                        <ChevronLeft className="size-4" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div key={mainCase.id} className="hp-case-swap">
                 {mainCase.category?.name && <p className="hp-chip">{mainCase.category.name}</p>}
                 <h3>{mainCase.title}</h3>
                 {mainCase.short_description && (
@@ -395,7 +484,7 @@ function Home() {
                 </dl>
 
                 <Link to="/projects/$slug" params={{ slug: mainCase.slug }} className="hp-link">
-                  زيارة المشروع <ArrowUpLeft />
+                  معاينة المشروع حيًا <ArrowUpLeft />
                 </Link>
               </div>
             </article>

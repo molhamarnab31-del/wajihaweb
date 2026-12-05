@@ -1353,6 +1353,43 @@
   }
 }
 
+/* ---------- dynamic work showcase slide transitions ---------- */
+.home-page .hp-case-progress {
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.home-page .hp-case-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #4f8bff, #9bc0ff);
+  transform-origin: right center;
+  animation: hp-case-fill 5s linear forwards;
+}
+@keyframes hp-case-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.home-page .hp-case-swap {
+  animation: hp-case-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hp-case-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- why ---------- */
 .hp-why {
   display: grid;
