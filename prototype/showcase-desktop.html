@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>واجهة — معاينة سطح المكتب</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1b1b1d;
+      }
+      body {
+        padding: 18px;
+      }
+      .frame {
+        position: relative;
+        width: 760px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      }
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1440px;
+        height: 6000px;
+        border: 0;
+        display: block;
+        transform: scale(0.52778);
+        transform-origin: top left;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" id="wrap">
+      <iframe id="f" src="home.html?v=15" scrolling="no" title="معاينة سطح المكتب"></iframe>
+    </div>
+    <script>
+      const f = document.getElementById("f");
+      const wrap = document.getElementById("wrap");
+      const scale = 760 / 1440;
+      const fit = () => {
+        try {
+          const doc = f.contentDocument;
+          if (!doc.getElementById("static-reveal")) {
+            const style = doc.createElement("style");
+            style.id = "static-reveal";
+            style.textContent =
+              ".reveal{opacity:1!important;transform:none!important;transition:none!important}";
+            doc.head.appendChild(style);
+          }
+          f.style.height = "0px";
+          const h = doc.documentElement.scrollHeight;
+          f.style.height = h + "px";
+          wrap.style.height = h * scale + "px";
+        } catch (e) {
+          wrap.style.height = 6000 * scale + "px";
+        }
+      };
+      f.addEventListener("load", fit);
+      setTimeout(fit, 1200);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+Demo sites — photography credits
+
+Every photograph in these demos comes from Wikimedia Commons and is used
+under a Creative Commons licence (CC BY 2.0 / 3.0 / 4.0 or CC BY-SA).
+The demos are unindexed portfolio pieces (noindex, nofollow) and are not
+client work: replace the photography with client-owned imagery before any
+real launch, and copy the exact author + licence line from each file page
+on Commons into the live footer.
+
+recovery-dubai          Dubai Marina at night · Sheikh Zayed Road · tow truck at night
+recovery-abu-dhabi      Abu Dhabi skyline (day) · Abu Dhabi skyline at night (x2)
+recovery-sharjah        Al Qasba, Sharjah · Sharjah corniche · tow truck loading a car
+recovery-ajman          Ajman corniche mosque · Ajman city view · tow truck at night
+recovery-ras-al-khaimah Jebel Jais road · Wadi Shi road
+recovery-fujairah       Fujairah coast · Fujairah port and city · coast at Snoopy Island
+recovery-umm-al-quwain  Umm Al Quwain Fort (Richard Mortel, CC BY 2.0) · King Faisal Road · desert outskirts
+
+Sources were prepared with scripts/prep-demo-images.ps1 (crop + resize).

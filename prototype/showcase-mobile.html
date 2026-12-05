@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>واجهة — معاينة الهاتف</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1b1b1d;
+      }
+      body {
+        padding: 18px;
+      }
+      .frame {
+        width: 390px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      }
+      iframe {
+        width: 390px;
+        height: 7200px;
+        border: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" id="wrap">
+      <iframe id="f" src="home.html?v=15" scrolling="no" title="معاينة الهاتف"></iframe>
+    </div>
+    <script>
+      const f = document.getElementById("f");
+      const wrap = document.getElementById("wrap");
+      f.addEventListener("load", () => {
+        try {
+          const doc = f.contentDocument;
+          const style = doc.createElement("style");
+          style.textContent =
+            ".reveal{opacity:1!important;transform:none!important;transition:none!important}";
+          doc.head.appendChild(style);
+          f.style.height = "0px";
+          const h = doc.documentElement.scrollHeight;
+          f.style.height = h + "px";
+          wrap.style.height = h + "px";
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

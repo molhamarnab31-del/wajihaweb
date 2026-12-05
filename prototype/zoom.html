@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zoom</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #111;
+        overflow: hidden;
+      }
+      #stage {
+        position: relative;
+        width: 780px;
+        height: 560px;
+        overflow: hidden;
+      }
+      iframe {
+        position: absolute;
+        width: 1440px;
+        height: 6000px;
+        border: 0;
+        transform-origin: top left;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><iframe id="f" src="home.html"></iframe></div>
+    <script>
+      const p = new URLSearchParams(location.search);
+      const x = Number(p.get("x") || 0);
+      const y = Number(p.get("y") || 0);
+      const s = Number(p.get("s") || 1);
+      const f = document.getElementById("f");
+      f.src = p.get("src") || "home.html";
+      f.style.width = Number(p.get("iw") || 1440) + "px";
+      f.style.transform = `scale(${s}) translate(${-x}px, ${-y}px)`;
+      const st = document.getElementById("stage");
+      st.style.width = Number(p.get("w") || 780) + "px";
+      st.style.height = Number(p.get("h") || 560) + "px";
+    </script>
+  </body>
+</html>

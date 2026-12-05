@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>QA</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #222;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        height: 1000px;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="f" src="home.html" width="1440"></iframe>
+    <script>
+      const params = new URLSearchParams(location.search);
+      if (params.get("src")) document.getElementById("f").src = params.get("src");
+      window.runQA = async (widths) => {
+        const f = document.getElementById("f");
+        const out = [];
+        for (const w of widths) {
+          f.style.width = w + "px";
+          await new Promise((r) => setTimeout(r, 450));
+          const d = f.contentDocument;
+          const win = f.contentWindow;
+          const de = d.documentElement;
+          const offenders = [];
+          for (const el of d.querySelectorAll("body *")) {
+            if (el.closest(".marquee") || el.closest(".mobile-menu")) continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 && r.height === 0) continue;
+            if (r.right > w + 2 || r.left < -2) {
+              offenders.push({
+                tag: el.tagName.toLowerCase(),
+                cls: (el.className || "").toString().slice(0, 40),
+                l: Math.round(r.left),
+                r: Math.round(r.right),
+              });
+            }
+          }
+          const h1 = d.querySelector("h1");
+          const range = d.createRange();
+          range.selectNodeContents(h1);
+          const lines = new Set(
+            [...range.getClientRects()].filter((r) => r.height > 8).map((r) => Math.round(r.top)),
+          ).size;
+          out.push({
+            w,
+            scrollW: de.scrollWidth,
+            clientW: de.clientWidth,
+            overflow: de.scrollWidth > de.clientWidth + 1,
+            h1Font: win.getComputedStyle(h1).fontSize,
+            h1Lines: lines,
+            pageH: de.scrollHeight,
+            offenders: offenders.slice(0, 6),
+            offenderCount: offenders.length,
+          });
+        }
+        return out;
+      };
+    </script>
+  </body>
+</html>
