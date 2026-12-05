@@ -464,28 +464,40 @@
 .hp-show-dots {
   position: absolute;
   inset-inline: 0;
-  bottom: 0.875rem;
+  bottom: 0.625rem;
   z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4375rem;
+  gap: 0.125rem;
 }
 .hp-show-dots button {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.hp-show-dots button::after {
+  content: "";
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 999px;
   background: oklch(1 0 0 / 0.62);
   box-shadow: 0 1px 8px oklch(0 0 0 / 0.65);
   transition:
-    width 0.25s ease,
-    background 0.25s ease;
+    transform 0.25s ease,
+    background-color 0.25s ease;
 }
-.hp-show-dots button:hover {
-  background: oklch(1 0 0 / 0.8);
+.hp-show-dots button:hover::after {
+  background: oklch(1 0 0 / 0.85);
 }
-.hp-show-dots button[aria-current="true"] {
-  width: 1.75rem;
+.hp-show-dots button[aria-current="true"]::after {
+  transform: scaleX(2.4);
   background: #fff;
 }
 .hp-show-dots button:focus-visible {

@@ -41,6 +41,8 @@ export function Logo({ name, onDark = false }: { name?: string; onDark?: boolean
       <img
         src={onDark ? logoLightUrl : logoUrl}
         alt={name || "واجهة"}
+        width={136}
+        height={44}
         className="h-10 w-auto md:h-11"
         loading="eager"
       />
