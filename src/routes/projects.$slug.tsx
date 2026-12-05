@@ -5,6 +5,7 @@ import { ExternalLink, MessageCircle, Sparkles } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Lightbox } from "@/components/site/Lightbox";
+import { LiveDevicePreview } from "@/components/site/LiveDevicePreview";
 import { Button } from "@/components/ui/button";
 import { projectQuery, projectsQuery, servicesQuery, siteQuery } from "@/lib/queries";
 import { projectWaMessage, waLink } from "@/lib/whatsapp";
@@ -169,7 +170,9 @@ function ProjectPage() {
         </div>
       </section>
 
-      {p.cover_image && (
+      {p.website_url ? (
+        <LiveDevicePreview url={p.website_url} title={p.title} coverImage={p.cover_image} />
+      ) : p.cover_image ? (
         <section className="container-x mt-10">
           <div className="overflow-hidden rounded-[2rem] border border-border bg-muted shadow-card">
             <img
@@ -179,7 +182,7 @@ function ProjectPage() {
             />
           </div>
         </section>
-      )}
+      ) : null}
 
       <section className="container-x mt-12 grid gap-10 lg:grid-cols-[1fr_340px]">
         <div>
