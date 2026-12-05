@@ -14,7 +14,9 @@ export function LiveDevicePreview({
 }) {
   const [mode, setMode] = useState<Mode>("desktop");
   const [frameKey, setFrameKey] = useState(0);
-  const displayUrl = url.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  const displayUrl = url.startsWith("/")
+    ? `wajihaweb.com${url.replace(/\/index\.html$/, "")}`
+    : url.replace(/^https?:\/\//, "").replace(/\/+$/, "");
 
   return (
     <section className="container-x mt-10" aria-label="معاينة حية للموقع">

@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أفق العقارية — عقارات فاخرة في دبي وأبوظبي | نموذج عرض من واجهة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0c0f14;
+        --surface: #131820;
+        --card: #171d27;
+        --gold: #d2b06f;
+        --gold-soft: rgba(210, 176, 111, 0.14);
+        --text: #f3f5f8;
+        --muted: #98a2b3;
+        --line: rgba(255, 255, 255, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .container {
+        width: min(1140px, 92%);
+        margin-inline: auto;
+      }
+      .demo-ribbon {
+        background: linear-gradient(90deg, #1b2230, #121721);
+        border-bottom: 1px solid var(--line);
+        text-align: center;
+        padding: 0.45rem 1rem;
+        font-size: 0.78rem;
+        color: var(--gold);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(12, 15, 20, 0.86);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 4.5rem;
+        gap: 1rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: -0.01em;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #d2b06f, #9c793e);
+        color: #0c0f14;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .nav-links a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        border-radius: 999px;
+        padding: 0.65rem 1.35rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        font-family: inherit;
+      }
+      .btn-gold {
+        background: linear-gradient(135deg, #dfc084, #c59f5b);
+        color: #0c0f14;
+      }
+      .btn-gold:hover {
+        filter: brightness(1.07);
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--line);
+        color: #fff;
+      }
+      .btn-outline:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .hero {
+        position: relative;
+        padding: clamp(3.5rem, 7vw, 6rem) 0 3.5rem;
+        background:
+          radial-gradient(60% 60% at 75% 15%, rgba(210, 176, 111, 0.16), transparent 70%),
+          linear-gradient(180deg, #0c0f14, #10151d);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-grid {
+        display: grid;
+        gap: 2.5rem;
+        align-items: center;
+      }
+      @media (min-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1.15fr 0.85fr;
+        }
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        background: var(--gold-soft);
+        border: 1px solid rgba(210, 176, 111, 0.3);
+        color: var(--gold);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      h1 {
+        margin-top: 1.1rem;
+        font-size: clamp(2rem, 4.4vw, 3.35rem);
+        line-height: 1.2;
+        font-weight: 700;
+      }
+      .hero p {
+        margin-top: 1rem;
+        color: var(--muted);
+        max-width: 52ch;
+        font-size: 1rem;
+      }
+      .hero-actions {
+        margin-top: 1.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 2.25rem;
+        padding-top: 1.75rem;
+        border-top: 1px solid var(--line);
+      }
+      .metrics b {
+        display: block;
+        font-size: 1.5rem;
+        color: var(--gold);
+      }
+      .metrics span {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .hero-visual {
+        border-radius: 1.5rem;
+        border: 1px solid rgba(210, 176, 111, 0.28);
+        background: linear-gradient(155deg, #1b2230, #10151d);
+        padding: 1.5rem;
+        box-shadow: 0 30px 70px -36px rgba(0, 0, 0, 0.85);
+      }
+      .arch-art {
+        height: 240px;
+        border-radius: 1rem;
+        background:
+          radial-gradient(circle at 70% 25%, rgba(210, 176, 111, 0.38), transparent 55%),
+          linear-gradient(160deg, #1f293b 0%, #0e131b 100%);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        padding: 1.25rem;
+      }
+      .arch-art::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      .arch-badge {
+        position: relative;
+        z-index: 2;
+        background: rgba(12, 15, 20, 0.78);
+        border: 1px solid rgba(210, 176, 111, 0.35);
+        backdrop-filter: blur(8px);
+        border-radius: 0.85rem;
+        padding: 0.75rem 1rem;
+        width: 100%;
+      }
+      .section {
+        padding: 3.75rem 0;
+      }
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+      }
+      .section-head h2 {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .pill {
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 0.45rem 1rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.2s;
+      }
+      .pill.active,
+      .pill:hover {
+        border-color: var(--gold);
+        color: #fff;
+        background: var(--gold-soft);
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      }
+      .prop-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.25s,
+          border-color 0.25s;
+      }
+      .prop-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(210, 176, 111, 0.45);
+      }
+      .prop-cover {
+        height: 175px;
+        padding: 1rem;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        position: relative;
+      }
+      .tag {
+        background: rgba(12, 15, 20, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+      }
+      .prop-body {
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        flex: 1;
+      }
+      .prop-price {
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 1.15rem;
+      }
+      .prop-meta {
+        display: flex;
+        gap: 0.85rem;
+        font-size: 0.78rem;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 0.75rem;
+        margin-top: auto;
+      }
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(6px);
+        display: none;
+        place-items: center;
+        padding: 1rem;
+        z-index: 50;
+      }
+      .modal-bg.open {
+        display: grid;
+      }
+      .modal {
+        width: min(520px, 100%);
+        background: var(--surface);
+        border: 1px solid rgba(210, 176, 111, 0.35);
+        border-radius: 1.5rem;
+        padding: 1.75rem;
+      }
+      .plan-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+        margin-top: 1rem;
+      }
+      .plan-box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 0.9rem;
+        padding: 0.75rem;
+        text-align: center;
+      }
+      .plan-box b {
+        display: block;
+        color: var(--gold);
+        font-size: 1.1rem;
+      }
+      .plan-box span {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-ribbon">
+      نموذج عرض تفاعلي لقطاع العقارات في الإمارات — صُمّم بواسطة <strong>واجهة (wajihaweb.com)</strong> وجاهز للتخصيص لشركتك
+    </div>
+
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <span class="brand-mark">أفق</span>
+          <span>أفق العقارية | OFOQ</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#listings">المشاريع المميزة</a>
+          <a href="#listings">دبي مارينا</a>
+          <a href="#listings">الداون تاون</a>
+          <a href="#listings">السعديات</a>
+        </nav>
+        <a href="#listings" class="btn btn-gold">استكشف الوحدات</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">الوساطة والتطوير العقاري — دبي وأبوظبي</span>
+          <h1>استثمارك العقاري الفاخر في قلب الإمارات يبدأ هنا</h1>
+          <p>
+            نربطك بأفضل المشاريع السكنية الجاهزة وعلى الخارطة في دبي مارينا، الداون تاون، نخلة جميرا، وجزيرة السعديات بخطط دفع مرنة وعوائد إيجارية مجزية.
+          </p>
+          <div class="hero-actions">
+            <a href="#listings" class="btn btn-gold">تصفح العقارات المتاحة</a>
+            <button type="button" class="btn btn-outline" onclick="openModal(0)">احسب خطة الدفع</button>
+          </div>
+          <div class="metrics">
+            <div><b>+2.4B</b><span>درهم مبيعات محققة</span></div>
+            <div><b>+45</b><span>مشروعًا حصريًا</span></div>
+            <div><b>8.5%</b><span>متوسط العائد السنوي</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="arch-art">
+            <div class="arch-badge">
+              <div style="font-size: 0.72rem; color: #d2b06f; font-weight: 600">مشروع حصري — دبي مارينا</div>
+              <div style="font-size: 1.05rem; font-weight: 700; margin-top: 2px">أبراج مارينا كرست الفاخرة</div>
+              <div style="font-size: 0.8rem; color: #98a2b3; margin-top: 2px">يبدأ من 2,450,000 درهم · خطة دفع 60/40</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="listings">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">بحث تفاعلي فوري</span>
+            <h2 style="margin-top: 0.5rem">العقارات والمشاريع المتاحة</h2>
+          </div>
+          <div style="font-size: 0.84rem; color: var(--muted)" id="countLabel">عرض 6 عقارات</div>
+        </div>
+
+        <div class="filters" id="areaFilters"></div>
+        <div class="grid" id="propGrid"></div>
+      </div>
+    </section>
+
+    <div class="modal-bg" id="modalBg" onclick="if (event.target === this) closeModal()">
+      <div class="modal" id="modalBody"></div>
+    </div>
+
+    <footer>
+      <div class="container">© أفق العقارية — نموذج عرض تفاعلي صُمّم وطُوّر بواسطة واجهة (wajihaweb.com)</div>
+    </footer>
+
+    <script>
+      const PROPERTIES = [
+        {
+          title: "بنتهاوس بإطلالة بحرية — دبي مارينا",
+          area: "دبي مارينا",
+          type: "شقة فاخرة",
+          price: "4,850,000 درهم",
+          beds: "3 غرف",
+          size: "2,650 قدم²",
+          handover: "جاهز للسكن",
+          bg: "linear-gradient(135deg,#1e3a5f,#0f172a)",
+          plan: ["20%", "30%", "50%"],
+        },
+        {
+          title: "فيلا شاطئية خاصة — نخلة جميرا",
+          area: "نخلة جميرا",
+          type: "فيلا",
+          price: "14,900,000 درهم",
+          beds: "5 غرف",
+          size: "6,200 قدم²",
+          handover: "Q4 2026",
+          bg: "linear-gradient(135deg,#43321f,#12161f)",
+          plan: ["20%", "50%", "30%"],
+        },
+        {
+          title: "شقة استثمارية — داون تاون دبي",
+          area: "الداون تاون",
+          type: "على الخارطة",
+          price: "2,150,000 درهم",
+          beds: "2 غرفة",
+          size: "1,320 قدم²",
+          handover: "Q2 2027",
+          bg: "linear-gradient(135deg,#25324a,#0f141e)",
+          plan: ["10%", "60%", "30%"],
+        },
+        {
+          title: "فيلا معاصرة — جزيرة السعديات، أبوظبي",
+          area: "أبوظبي — السعديات",
+          type: "فيلا",
+          price: "8,600,000 درهم",
+          beds: "4 غرف",
+          size: "4,400 قدم²",
+          handover: "جاهز للسكن",
+          bg: "linear-gradient(135deg,#1d3b3a,#0d141a)",
+          plan: ["20%", "40%", "40%"],
+        },
+        {
+          title: "استوديو فندقي بعائد مضمون — دبي مارينا",
+          area: "دبي مارينا",
+          type: "على الخارطة",
+          price: "1,290,000 درهم",
+          beds: "استوديو",
+          size: "620 قدم²",
+          handover: "Q1 2027",
+          bg: "linear-gradient(135deg,#2d243b,#0f141e)",
+          plan: ["15%", "55%", "30%"],
+        },
+        {
+          title: "شقة عائلية فاخرة — جزيرة الريم، أبوظبي",
+          area: "أبوظبي — السعديات",
+          type: "شقة فاخرة",
+          price: "1,980,000 درهم",
+          beds: "3 غرف",
+          size: "1,850 قدم²",
+          handover: "جاهز للسكن",
+          bg: "linear-gradient(135deg,#1d2d44,#0d1118)",
+          plan: ["20%", "30%", "50%"],
+        },
+      ];
+
+      const AREAS = ["الكل", "دبي مارينا", "الداون تاون", "نخلة جميرا", "أبوظبي — السعديات"];
+      let selectedArea = "الكل";
+
+      function renderFilters() {
+        document.getElementById("areaFilters").innerHTML = AREAS.map(
+          (a) =>
+            `<button type="button" class="pill ${a === selectedArea ? "active" : ""}" onclick="setArea('${a}')">${a}</button>`,
+        ).join("");
+      }
+
+      function renderGrid() {
+        const list =
+          selectedArea === "الكل" ? PROPERTIES : PROPERTIES.filter((p) => p.area === selectedArea);
+        document.getElementById("countLabel").textContent = `عرض ${list.length} عقارات`;
+        document.getElementById("propGrid").innerHTML = list
+          .map((p) => {
+            const idx = PROPERTIES.indexOf(p);
+            return `<article class="prop-card">
+              <div class="prop-cover" style="background:${p.bg}">
+                <span class="tag">${p.area}</span>
+                <span class="tag" style="color:#d2b06f">${p.handover}</span>
+              </div>
+              <div class="prop-body">
+                <div class="prop-price">${p.price}</div>
+                <h3 style="font-size:1.05rem">${p.title}</h3>
+                <div class="prop-meta">
+                  <span>${p.beds}</span>
+                  <span>•</span>
+                  <span>${p.size}</span>
+                  <span>•</span>
+                  <span>${p.type}</span>
+                </div>
+                <button type="button" class="btn btn-outline" style="margin-top:0.5rem;width:100%" onclick="openModal(${idx})">
+                  تفاصيل العقار وخطة الدفع
+                </button>
+              </div>
+            </article>`;
+          })
+          .join("");
+      }
+
+      function setArea(a) {
+        selectedArea = a;
+        renderFilters();
+        renderGrid();
+      }
+
+      function openModal(idx) {
+        const p = PROPERTIES[idx];
+        document.getElementById("modalBody").innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+            <span class="eyebrow">${p.area}</span>
+            <button type="button" class="btn btn-outline" style="padding:0.3rem 0.75rem" onclick="closeModal()">إغلاق</button>
+          </div>
+          <h3 style="margin-top:0.9rem;font-size:1.3rem">${p.title}</h3>
+          <p style="color:#d2b06f;font-size:1.25rem;font-weight:700;margin-top:0.35rem">${p.price}</p>
+          <p style="color:#98a2b3;font-size:0.86rem;margin-top:0.5rem">${p.beds} · ${p.size} · التسليم: ${p.handover}</p>
+          <div class="plan-row">
+            <div class="plan-box"><b>${p.plan[0]}</b><span>دفعة أولى</span></div>
+            <div class="plan-box"><b>${p.plan[1]}</b><span>أثناء البناء</span></div>
+            <div class="plan-box"><b>${p.plan[2]}</b><span>عند التسليم</span></div>
+          </div>
+          <div style="margin-top:1.25rem;display:flex;gap:0.65rem;flex-wrap:wrap">
+            <a class="btn btn-gold" style="flex:1" target="_blank" rel="noopener noreferrer" href="https://wa.me/971563879308?text=${encodeURIComponent("أرغب بتصميم موقع عقاري مشابه لنموذج أفق العقارية")}">
+              أريد موقعًا عقاريًا مشابهًا
+            </a>
+          </div>
+        `;
+        document.getElementById("modalBg").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("modalBg").classList.remove("open");
+      }
+
+      renderFilters();
+      renderGrid();
+    </script>
+  </body>
+</html>

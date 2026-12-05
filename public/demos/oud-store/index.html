@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دار العود — متجر عطور ودهن عود فاخر | نموذج عرض من واجهة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0a09;
+        --card: #151311;
+        --gold: #d9b574;
+        --text: #f7f4ee;
+        --muted: #a69f93;
+        --line: rgba(255, 255, 255, 0.09);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .container {
+        width: min(1120px, 92%);
+        margin-inline: auto;
+      }
+      .bar {
+        background: #171410;
+        border-bottom: 1px solid var(--line);
+        text-align: center;
+        padding: 0.45rem 1rem;
+        font-size: 0.78rem;
+        color: var(--gold);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(11, 10, 9, 0.9);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 4.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.2rem;
+        letter-spacing: 0.02em;
+      }
+      .brand span {
+        color: var(--gold);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        border-radius: 999px;
+        padding: 0.6rem 1.25rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        font-family: inherit;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .btn-gold {
+        background: linear-gradient(135deg, #e5c68b, #c79f59);
+        color: #110e0a;
+      }
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--line);
+        color: #fff;
+      }
+      .btn-outline:hover {
+        border-color: var(--gold);
+      }
+      .hero {
+        padding: clamp(3rem, 6vw, 5.25rem) 0;
+        text-align: center;
+        background: radial-gradient(55% 65% at 50% 0%, rgba(217, 181, 116, 0.18), transparent 70%);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4.5vw, 3.3rem);
+        margin-top: 0.85rem;
+        line-height: 1.22;
+      }
+      .hero p {
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 0.9rem auto 0;
+      }
+      .perks {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.65rem 1.4rem;
+        margin-top: 1.5rem;
+        font-size: 0.82rem;
+        color: var(--gold);
+      }
+      .section {
+        padding: 3.25rem 0;
+      }
+      .cats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .pill {
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 0.45rem 1rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .pill.active {
+        background: rgba(217, 181, 116, 0.16);
+        border-color: var(--gold);
+        color: #fff;
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      }
+      .prod {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .prod-art {
+        height: 185px;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .bottle {
+        width: 68px;
+        height: 108px;
+        border-radius: 14px;
+        border: 1px solid rgba(217, 181, 116, 0.45);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.4));
+        display: grid;
+        place-items: center;
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        position: relative;
+      }
+      .bottle::before {
+        content: "";
+        position: absolute;
+        top: -16px;
+        width: 24px;
+        height: 16px;
+        border-radius: 4px 4px 0 0;
+        background: linear-gradient(135deg, #e5c68b, #9c793e);
+      }
+      .prod-body {
+        padding: 1.15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        flex: 1;
+      }
+      .price {
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 1.08rem;
+      }
+      .tabby {
+        font-size: 0.72rem;
+        color: #3bffc5;
+        background: rgba(59, 255, 197, 0.08);
+        border: 1px solid rgba(59, 255, 197, 0.2);
+        border-radius: 0.5rem;
+        padding: 0.25rem 0.55rem;
+        width: fit-content;
+      }
+      .drawer-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.68);
+        display: none;
+        justify-content: flex-end;
+        z-index: 50;
+      }
+      .drawer-bg.open {
+        display: flex;
+      }
+      .drawer {
+        width: min(400px, 100%);
+        background: #141210;
+        border-inline-start: 1px solid var(--line);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.85rem;
+        border-radius: 0.9rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      توصيل مجاني داخل الإمارات للطلبات فوق 350 درهم · متاح الدفع عبر Apple Pay و Tabby و Tamara
+    </div>
+
+    <header>
+      <div class="container nav">
+        <div class="brand">دار <span>العود</span> | DAR AL OUD</div>
+        <button type="button" class="btn btn-gold" onclick="toggleCart(true)">
+          السلة (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600">
+          نموذج متجر إلكتروني فاخر — من تصميم واجهة
+        </span>
+        <h1>عطور نيش ودهن عود إماراتي فاخر</h1>
+        <p>
+          تجربة تسوق سريعة ومصممة لرفع المبيعات على الجوال، مع سلة مشتريات فورية وتقسيم الدفع عبر تابي وتمارا.
+        </p>
+        <div class="perks">
+          <span>✓ توصيل نفس اليوم في دبي وأبوظبي</span>
+          <span>✓ تقسيط 4 دفعات بدون فوائد</span>
+          <span>✓ تغليف هدايا فاخر</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cats" id="catBar"></div>
+        <div class="grid" id="prodGrid"></div>
+      </div>
+    </section>
+
+    <div class="drawer-bg" id="cartBg" onclick="if (event.target === this) toggleCart(false)">
+      <div class="drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h3>سلة المشتريات</h3>
+          <button type="button" class="btn btn-outline" style="padding: 0.35rem 0.8rem" onclick="toggleCart(false)">
+            إغلاق
+          </button>
+        </div>
+        <div id="cartItems" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem"></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 1rem">
+          <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem">
+            <span>الإجمالي</span>
+            <span style="color: var(--gold)" id="cartTotal">0 درهم</span>
+          </div>
+          <a
+            id="checkoutBtn"
+            href="https://wa.me/971563879308?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%85%D8%B4%D8%A7%D8%A8%D9%87%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D9%88%D8%AF"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold"
+            style="width: 100%; margin-top: 0.85rem"
+          >
+            أريد متجرًا مشابهًا لمشروعي
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">© دار العود — نموذج متجر إلكتروني تفاعلي صُمّم بواسطة واجهة (wajihaweb.com)</div>
+    </footer>
+
+    <script>
+      const PRODUCTS = [
+        { id: 1, name: "دهن عود كمبودي معتق", cat: "دهن عود", price: 680, size: "ربع تولة", bg: "linear-gradient(135deg,#2c2217,#120f0c)" },
+        { id: 2, name: "عطر ليالي دبي — نيش", cat: "عطور نيش", price: 420, size: "100 مل", bg: "linear-gradient(135deg,#241c24,#110f12)" },
+        { id: 3, name: "عود مروكي طبيعي فاخر", cat: "بخور", price: 540, size: "أوقية", bg: "linear-gradient(135deg,#2b1e16,#120f0c)" },
+        { id: 4, name: "طقم هدية ملكي — 3 عطور", cat: "هدايا", price: 960, size: "مجموعة فاخرة", bg: "linear-gradient(135deg,#1e242c,#0f1114)" },
+        { id: 5, name: "عطر عنبر وزعفران", cat: "عطور نيش", price: 390, size: "100 مل", bg: "linear-gradient(135deg,#302218,#120f0c)" },
+        { id: 6, name: "دهن عود هندي آسام", cat: "دهن عود", price: 790, size: "ربع تولة", bg: "linear-gradient(135deg,#262018,#110f0c)" },
+      ];
+      const CATS = ["الكل", "دهن عود", "عطور نيش", "بخور", "هدايا"];
+      let activeCat = "الكل";
+      let cart = [];
+
+      function renderCats() {
+        document.getElementById("catBar").innerHTML = CATS.map(
+          (c) => `<button type="button" class="pill ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`,
+        ).join("");
+      }
+
+      function renderProducts() {
+        const list = activeCat === "الكل" ? PRODUCTS : PRODUCTS.filter((p) => p.cat === activeCat);
+        document.getElementById("prodGrid").innerHTML = list
+          .map(
+            (p) => `<article class="prod">
+              <div class="prod-art" style="background:${p.bg}">
+                <div class="bottle">OUD</div>
+              </div>
+              <div class="prod-body">
+                <span style="font-size:0.74rem;color:var(--muted)">${p.cat} · ${p.size}</span>
+                <h3 style="font-size:1rem">${p.name}</h3>
+                <div class="price">${p.price} درهم</div>
+                <div class="tabby">أو 4 دفعات × ${Math.round(p.price / 4)} درهم عبر Tabby</div>
+                <button type="button" class="btn btn-gold" style="margin-top:auto;width:100%" onclick="addToCart(${p.id})">
+                  أضف إلى السلة
+                </button>
+              </div>
+            </article>`,
+          )
+          .join("");
+      }
+
+      function setCat(c) {
+        activeCat = c;
+        renderCats();
+        renderProducts();
+      }
+
+      function addToCart(id) {
+        const found = cart.find((x) => x.id === id);
+        if (found) found.qty += 1;
+        else cart.push({ ...PRODUCTS.find((p) => p.id === id), qty: 1 });
+        updateCart();
+        toggleCart(true);
+      }
+
+      function changeQty(id, delta) {
+        cart = cart
+          .map((x) => (x.id === id ? { ...x, qty: x.qty + delta } : x))
+          .filter((x) => x.qty > 0);
+        updateCart();
+      }
+
+      function updateCart() {
+        const count = cart.reduce((s, x) => s + x.qty, 0);
+        const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+        document.getElementById("cartCount").textContent = count;
+        document.getElementById("cartTotal").textContent = `${total} درهم`;
+        document.getElementById("cartItems").innerHTML = cart.length
+          ? cart
+              .map(
+                (x) => `<div class="cart-item">
+                  <div>
+                    <div style="font-weight:700;font-size:0.9rem">${x.name}</div>
+                    <div style="color:var(--gold);font-size:0.82rem">${x.price * x.qty} درهم</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.4rem">
+                    <button type="button" class="btn btn-outline" style="padding:0.2rem 0.6rem" onclick="changeQty(${x.id},-1)">-</button>
+                    <span>${x.qty}</span>
+                    <button type="button" class="btn btn-outline" style="padding:0.2rem 0.6rem" onclick="changeQty(${x.id},1)">+</button>
+                  </div>
+                </div>`,
+              )
+              .join("")
+          : '<p style="color:var(--muted);text-align:center;margin-top:2rem">السلة فارغة — جرّب إضافة عطر من المتجر</p>';
+      }
+
+      function toggleCart(open) {
+        document.getElementById("cartBg").classList.toggle("open", open);
+      }
+
+      renderCats();
+      renderProducts();
+      updateCart();
+    </script>
+  </body>
+</html>

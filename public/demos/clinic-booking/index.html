@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عيادة رواء للأسنان والتجميل — أبوظبي ودبي | نموذج عرض من واجهة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6fafb;
+        --card: #ffffff;
+        --teal: #0f5c6e;
+        --teal-soft: #e6f3f6;
+        --ink: #0e1d26;
+        --muted: #5a6c77;
+        --line: #dfeaee;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+      .container {
+        width: min(1100px, 92%);
+        margin-inline: auto;
+      }
+      .top-note {
+        background: var(--teal);
+        color: #fff;
+        text-align: center;
+        padding: 0.45rem 1rem;
+        font-size: 0.78rem;
+      }
+      header {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .nav {
+        height: 4.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--teal);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        padding: 0.65rem 1.35rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+        transition: all 0.2s;
+      }
+      .btn-teal {
+        background: var(--teal);
+        color: #fff;
+      }
+      .btn-teal:hover {
+        background: #0b4857;
+      }
+      .hero {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+        background: radial-gradient(50% 60% at 85% 20%, rgba(15, 92, 110, 0.1), transparent 70%);
+      }
+      .hero-grid {
+        display: grid;
+        gap: 2rem;
+        align-items: center;
+      }
+      @media (min-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1.05fr 0.95fr;
+        }
+      }
+      .badge {
+        display: inline-block;
+        background: var(--teal-soft);
+        color: var(--teal);
+        padding: 0.28rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      h1 {
+        margin-top: 0.9rem;
+        font-size: clamp(1.9rem, 4vw, 3.1rem);
+        line-height: 1.22;
+      }
+      .hero p {
+        margin-top: 0.9rem;
+        color: var(--muted);
+        max-width: 50ch;
+      }
+      .booking-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1.5rem;
+        padding: 1.65rem;
+        box-shadow: 0 22px 50px -28px rgba(15, 92, 110, 0.22);
+      }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 0.85rem 0 0.35rem;
+        color: var(--ink);
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        border-radius: 0.75rem;
+        border: 1px solid #cfe0e6;
+        background: #fbfdfe;
+        font-family: inherit;
+        font-size: 0.88rem;
+        color: var(--ink);
+      }
+      .slots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.35rem;
+      }
+      .slot {
+        padding: 0.4rem 0.8rem;
+        border-radius: 0.65rem;
+        border: 1px solid #cfe0e6;
+        background: #fff;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .slot.active {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
+      .section {
+        padding: 3rem 0;
+      }
+      .grid {
+        display: grid;
+        gap: 1.15rem;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        margin-top: 1.5rem;
+      }
+      .srv {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        padding: 1.35rem;
+      }
+      .srv h3 {
+        font-size: 1.05rem;
+        margin-top: 0.5rem;
+      }
+      .srv p {
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin-top: 0.35rem;
+      }
+      .confirm {
+        margin-top: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: 0.9rem;
+        background: #e6f7ef;
+        border: 1px solid #a7e2c7;
+        color: #0e5a39;
+        font-size: 0.85rem;
+        display: none;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-note">
+      نموذج عرض تفاعلي لعيادات الأسنان والتجميل في الإمارات — صُمّم بواسطة واجهة (wajihaweb.com)
+    </div>
+
+    <header>
+      <div class="container nav">
+        <div class="brand">عيادة رواء | RIWAA CLINIC</div>
+        <a href="#book" class="btn btn-teal">احجز موعدك الآن</a>
+      </div>
+    </header>
+
+    <section class="hero" id="book">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">مرخصة من هيئة الصحة — أبوظبي ودبي</span>
+          <h1>ابتسامة طبيعية وعناية تجميلية بأحدث التقنيات</h1>
+          <p>
+            فريق من الاستشاريين في تجميل الأسنان، تقويم إنفزلاين، والجلدية والليزر — مع نظام حجز مواعيد فوري وتأكيد مباشر عبر واتساب.
+          </p>
+          <div style="display: flex; gap: 1.5rem; margin-top: 1.5rem; font-size: 0.86rem">
+            <div><strong style="color: var(--teal); font-size: 1.3rem; display: block">4.9 / 5</strong>تقييم المرضى</div>
+            <div><strong style="color: var(--teal); font-size: 1.3rem; display: block">+12</strong>طبيبًا استشاريًا</div>
+            <div><strong style="color: var(--teal); font-size: 1.3rem; display: block">24/7</strong>حجز إلكتروني</div>
+          </div>
+        </div>
+
+        <form class="booking-card" onsubmit="confirmBooking(event)">
+          <h2 style="font-size: 1.2rem">حجز موعد فوري (تجربة تفاعلية)</h2>
+          <label for="spec">التخصص المطلوب</label>
+          <select id="spec">
+            <option>تجميل الأسنان وهوليوود سمايل</option>
+            <option>تقويم الأسنان الشفاف (إنفزلاين)</option>
+            <option>الجلدية والليزر والعناية بالبشرة</option>
+            <option>زراعة الأسنان وعلاج العصب</option>
+          </select>
+
+          <label for="branch">الفرع</label>
+          <select id="branch">
+            <option>أبوظبي — شارع الخليج العربي</option>
+            <option>دبي — جميرا</option>
+          </select>
+
+          <label>الوقت المفضل</label>
+          <div class="slots" id="slotBar"></div>
+
+          <label for="patient">الاسم الكامل</label>
+          <input id="patient" required placeholder="مثال: سارة المنصوري" />
+
+          <button type="submit" class="btn btn-teal" style="width: 100%; margin-top: 1rem">
+            تأكيد الحجز
+          </button>
+          <div class="confirm" id="confirmBox"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="badge">تخصصات العيادة</span>
+        <h2 style="margin-top: 0.5rem">خدمات طبية وتجميلية متكاملة</h2>
+        <div class="grid">
+          <div class="srv">
+            <span class="badge">الأسنان</span>
+            <h3>ابتسامة هوليوود والفينير</h3>
+            <p>تصميم رقمي للابتسامة قبل البدء مع عدسات فائقة الرقة ومظهر طبيعي.</p>
+          </div>
+          <div class="srv">
+            <span class="badge">التقويم</span>
+            <h3>تقويم إنفزلاين الشفاف</h3>
+            <p>تصحيح الأسنان بدون أسلاك معدنية مع متابعة رقمية ثلاثية الأبعاد.</p>
+          </div>
+          <div class="srv">
+            <span class="badge">الجلدية</span>
+            <h3>الليزر ونضارة البشرة</h3>
+            <p>أحدث أجهزة الليزر والعناية بالبشرة تحت إشراف استشاريي الجلدية.</p>
+          </div>
+          <div class="srv">
+            <span class="badge">الزراعة</span>
+            <h3>زراعة الأسنان الفورية</h3>
+            <p>غرسات سويسرية وألمانية معتمدة بضمان طويل الأمد وبدون ألم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">© عيادة رواء — نموذج موقع عيادة تفاعلي صُمّم بواسطة واجهة (wajihaweb.com)</div>
+    </footer>
+
+    <script>
+      const SLOTS = ["10:30 ص", "01:00 م", "04:30 م", "07:00 م"];
+      let selectedSlot = SLOTS[1];
+
+      function renderSlots() {
+        document.getElementById("slotBar").innerHTML = SLOTS.map(
+          (s) => `<button type="button" class="slot ${s === selectedSlot ? "active" : ""}" onclick="pickSlot('${s}')">${s}</button>`,
+        ).join("");
+      }
+      function pickSlot(s) {
+        selectedSlot = s;
+        renderSlots();
+      }
+      function confirmBooking(e) {
+        e.preventDefault();
+        const spec = document.getElementById("spec").value;
+        const branch = document.getElementById("branch").value;
+        const name = document.getElementById("patient").value;
+        const box = document.getElementById("confirmBox");
+        box.style.display = "block";
+        box.innerHTML = `<strong>تم تسجيل طلب الحجز التجريبي بنجاح!</strong><br/>الاسم: ${name} · ${spec} (${branch}) الساعة ${selectedSlot}.`;
+      }
+      renderSlots();
+    </script>
+  </body>
+</html>

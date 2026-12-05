@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0A09" />
+      <stop offset="100%" stop-color="#191511" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#D9B574" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#D9B574" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C68B" />
+      <stop offset="100%" stop-color="#C09750" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)" />
+  <rect width="1200" height="750" fill="url(#glow)" />
+  <rect x="64" y="54" width="1072" height="642" rx="28" fill="#12100E" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2" />
+  <line x1="64" y1="118" x2="1136" y2="118" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2" />
+  <circle cx="106" cy="86" r="7" fill="#FF5F56" />
+  <circle cx="130" cy="86" r="7" fill="#FFBD2E" />
+  <circle cx="154" cy="86" r="7" fill="#27C93F" />
+  <rect x="440" y="70" width="320" height="32" rx="16" fill="#0B0A09" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <text x="600" y="91" text-anchor="middle" fill="#A69F93" font-family="monospace" font-size="14">wajihaweb.com/demos/oud-store</text>
+  <!-- Centered Luxury Perfume Hero -->
+  <text x="600" y="182" text-anchor="middle" fill="#D9B574" font-family="sans-serif" font-weight="700" font-size="18">دار العود | DAR AL OUD</text>
+  <text x="600" y="252" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="50">عطور نيش ودهن عود إماراتي فاخر</text>
+  <text x="600" y="300" text-anchor="middle" fill="#A69F93" font-family="sans-serif" font-size="20">سلة مشتريات تفاعلية · Apple Pay · تقسيط 4 دفعات عبر Tabby و Tamara</text>
+  <!-- 3 Product Cards -->
+  <rect x="116" y="352" width="300" height="300" rx="22" fill="#181512" stroke="#D9B574" stroke-opacity="0.28" />
+  <rect x="450" y="352" width="300" height="300" rx="22" fill="#181512" stroke="#D9B574" stroke-opacity="0.48" stroke-width="2" />
+  <rect x="784" y="352" width="300" height="300" rx="22" fill="#181512" stroke="#D9B574" stroke-opacity="0.28" />
+  <!-- Perfume bottle icons -->
+  <rect x="234" y="396" width="64" height="96" rx="12" fill="#251E16" stroke="#D9B574" stroke-opacity="0.55" />
+  <rect x="568" y="396" width="64" height="96" rx="12" fill="#251E16" stroke="#D9B574" />
+  <rect x="902" y="396" width="64" height="96" rx="12" fill="#251E16" stroke="#D9B574" stroke-opacity="0.55" />
+  <text x="266" y="452" text-anchor="middle" fill="#D9B574" font-family="sans-serif" font-weight="700" font-size="14">OUD</text>
+  <text x="600" y="452" text-anchor="middle" fill="#D9B574" font-family="sans-serif" font-weight="700" font-size="14">OUD</text>
+  <text x="934" y="452" text-anchor="middle" fill="#D9B574" font-family="sans-serif" font-weight="700" font-size="14">OUD</text>
+  <text x="266" y="540" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="18">دهن عود كمبودي معتق</text>
+  <text x="266" y="574" text-anchor="middle" fill="#D9B574" font-family="sans-serif" font-weight="700" font-size="20">680 درهم</text>
+  <text x="600" y="540" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="18">عطر ليالي دبي — نيش</text>
+  <text x="600" y="574" text-anchor="middle" fill="#D9B574" font-family="sans-serif" font-weight="700" font-size="20">420 درهم</text>
+  <text x="934" y="540" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="18">طقم هدية ملكي</text>
+  <text x="934" y="574" text-anchor="middle" fill="#D9B574" font-family="sans-serif" font-weight="700" font-size="20">960 درهم</text>
+  <rect x="505" y="596" width="190" height="36" rx="18" fill="url(#gold)" />
+  <text x="600" y="619" text-anchor="middle" fill="#110E0A" font-family="sans-serif" font-weight="700" font-size="15">أضف إلى السلة</text>
+</svg>

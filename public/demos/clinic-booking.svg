@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF6F8" />
+      <stop offset="100%" stop-color="#DCECF1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)" />
+  <rect x="64" y="54" width="1072" height="642" rx="28" fill="#F9FDFE" stroke="#0F5C6E" stroke-opacity="0.18" stroke-width="2" />
+  <line x1="64" y1="118" x2="1136" y2="118" stroke="#DFEAEE" stroke-width="2" />
+  <circle cx="106" cy="86" r="7" fill="#FF5F56" />
+  <circle cx="130" cy="86" r="7" fill="#FFBD2E" />
+  <circle cx="154" cy="86" r="7" fill="#27C93F" />
+  <rect x="440" y="70" width="320" height="32" rx="16" fill="#EEF6F8" stroke="#CFE0E6" />
+  <text x="600" y="91" text-anchor="middle" fill="#5A6C77" font-family="monospace" font-size="14">wajihaweb.com/demos/clinic-booking</text>
+  <!-- Right Hero Copy -->
+  <rect x="760" y="176" width="310" height="36" rx="18" fill="#E6F3F6" />
+  <text x="915" y="199" text-anchor="middle" fill="#0F5C6E" font-family="sans-serif" font-weight="700" font-size="16">عيادة رواء للأسنان والتجميل</text>
+  <text x="1070" y="276" text-anchor="end" fill="#0E1D26" font-family="sans-serif" font-weight="800" font-size="46">ابتسامة طبيعية وعناية</text>
+  <text x="1070" y="336" text-anchor="end" fill="#0F5C6E" font-family="sans-serif" font-weight="800" font-size="46">تجميلية بأحدث التقنيات</text>
+  <text x="1070" y="392" text-anchor="end" fill="#5A6C77" font-family="sans-serif" font-size="20">نظام حجز مواعيد إلكتروني فوري · أبوظبي ودبي</text>
+  <text x="1070" y="468" text-anchor="end" fill="#0F5C6E" font-family="sans-serif" font-weight="800" font-size="30">4.9 / 5   ·   +12 استشاري   ·   24/7</text>
+  <!-- Left Booking Widget -->
+  <rect x="116" y="176" width="440" height="460" rx="26" fill="#FFFFFF" stroke="#CFE0E6" stroke-width="2" />
+  <text x="518" y="232" text-anchor="end" fill="#0E1D26" font-family="sans-serif" font-weight="800" font-size="24">حجز موعد فوري</text>
+  <rect x="152" y="264" width="368" height="48" rx="12" fill="#F6FAFB" stroke="#CFE0E6" />
+  <text x="500" y="294" text-anchor="end" fill="#0E1D26" font-family="sans-serif" font-size="16">تجميل الأسنان وهوليوود سمايل</text>
+  <rect x="152" y="332" width="368" height="48" rx="12" fill="#F6FAFB" stroke="#CFE0E6" />
+  <text x="500" y="362" text-anchor="end" fill="#0E1D26" font-family="sans-serif" font-size="16">أبوظبي — شارع الخليج العربي</text>
+  <!-- Time slots -->
+  <rect x="152" y="404" width="112" height="42" rx="10" fill="#FFFFFF" stroke="#CFE0E6" />
+  <rect x="280" y="404" width="112" height="42" rx="10" fill="#0F5C6E" />
+  <rect x="408" y="404" width="112" height="42" rx="10" fill="#FFFFFF" stroke="#CFE0E6" />
+  <text x="208" y="431" text-anchor="middle" fill="#0E1D26" font-family="sans-serif" font-weight="600" font-size="14">04:30 م</text>
+  <text x="336" y="431" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="14">01:00 م</text>
+  <text x="464" y="431" text-anchor="middle" fill="#0E1D26" font-family="sans-serif" font-weight="600" font-size="14">10:30 ص</text>
+  <rect x="152" y="544" width="368" height="54" rx="27" fill="#0F5C6E" />
+  <text x="336" y="578" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="700" font-size="18">تأكيد الحجز</text>
+</svg>
