@@ -168,43 +168,52 @@ export function HeroShowcase() {
           if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
         }}
       >
-        {SLIDES.map((slide, i) => (
-          <div key={slide.src} className="hp-show-slide" data-active={i === index}>
-            {slide.kind === "video" ? (
-              i === index && mounted && videoReady ? (
-                <video
-                  key={desktop ? "desktop" : "mobile"}
-                  ref={videoRef}
-                  src={desktop ? DESKTOP_VIDEO : slide.src}
-                  poster={slide.poster}
-                  muted
-                  playsInline
-                  autoPlay
-                  preload="auto"
-                  aria-label={slide.label}
-                  onEnded={() => go(1)}
-                  onError={() => go(1)}
-                />
-              ) : (
+        {SLIDES.map((slide, i) => {
+          const isCurrent = i === index;
+          const isNext = index > 0 && i === (index + 1) % count;
+          const shouldLoadImage = isCurrent || isNext;
+          return (
+            <div key={slide.src} className="hp-show-slide" data-active={isCurrent}>
+              {slide.kind === "video" ? (
+                isCurrent && mounted && videoReady ? (
+                  <video
+                    key={desktop ? "desktop" : "mobile"}
+                    ref={videoRef}
+                    src={desktop ? DESKTOP_VIDEO : slide.src}
+                    poster={slide.poster}
+                    muted
+                    playsInline
+                    autoPlay
+                    preload="auto"
+                    aria-label={slide.label}
+                    onEnded={() => go(1)}
+                    onError={() => go(1)}
+                  />
+                ) : (
+                  <img
+                    src={slide.poster}
+                    alt="تصميم وتطوير مواقع ومتاجر إلكترونية احترافية في الإمارات والوطن العربي — واجهة"
+                    width={1200}
+                    height={670}
+                    fetchPriority="high"
+                    decoding="async"
+                    draggable={false}
+                  />
+                )
+              ) : shouldLoadImage ? (
                 <img
-                  src={slide.poster}
-                  alt="تصميم وتطوير مواقع ومتاجر إلكترونية احترافية في الإمارات والوطن العربي — واجهة"
-                  fetchPriority="high"
+                  src={slide.src}
+                  alt={slide.alt}
+                  width={1200}
+                  height={670}
+                  loading={isCurrent ? "eager" : "lazy"}
                   decoding="async"
                   draggable={false}
                 />
-              )
-            ) : (
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                loading={i === 1 ? "eager" : "lazy"}
-                decoding="async"
-                draggable={false}
-              />
-            )}
-          </div>
-        ))}
+              ) : null}
+            </div>
+          );
+        })}
 
         <button
           type="button"

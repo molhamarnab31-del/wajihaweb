@@ -411,6 +411,8 @@ function Home() {
                         (safeIdx - 1 + homeProjects.length) % homeProjects.length;
                       const state =
                         idx === safeIdx ? "active" : idx === prevIdx ? "prev" : "next";
+                      const shouldRenderImg =
+                        idx === safeIdx || (activeProject > 0 && idx === prevIdx);
                       return (
                         <div
                           key={proj.id}
@@ -418,13 +420,14 @@ function Home() {
                           data-state={state}
                           aria-hidden={idx !== safeIdx}
                         >
-                          {proj.cover_image ? (
+                          {proj.cover_image && shouldRenderImg ? (
                             <img
                               src={proj.cover_image}
                               alt={proj.title}
-                              width={1288}
-                              height={926}
-                              loading={idx === 0 ? "eager" : "lazy"}
+                              width={760}
+                              height={570}
+                              loading={idx === safeIdx ? "eager" : "lazy"}
+                              decoding="async"
                             />
                           ) : null}
                         </div>
@@ -520,7 +523,14 @@ function Home() {
                 >
                   {p.cover_image && (
                     <div className="hp-more-thumb">
-                      <img src={p.cover_image} alt={p.title} loading="lazy" />
+                      <img
+                        src={p.cover_image}
+                        alt={p.title}
+                        width={400}
+                        height={250}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                   )}
                   <div className="hp-more-body">
@@ -579,6 +589,7 @@ function Home() {
                       to="/services/$slug"
                       params={{ slug: service.slug }}
                       className="hp-svc-link"
+                      aria-label={`اعرف المزيد عن ${service.title}`}
                     >
                       اعرف المزيد <ArrowUpLeft />
                     </Link>

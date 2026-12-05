@@ -26,6 +26,19 @@ export type PublicProject = {
 const OFFICIAL_PHONE = "+971563879308";
 const OFFICIAL_WA_DIGITS = "971563879308";
 
+const OPTIMIZED_DEMO_COVERS: Record<string, string> = {
+  "/demos/abudhabiwinch.png": "/demos/abudhabiwinch.webp",
+  "/demos/abudhabicarinspection.png": "/demos/abudhabicarinspection.webp",
+  "/demos/matjar-alarnab.png": "/demos/matjar-alarnab.webp",
+};
+
+function normalizeProjectCover<T extends { cover_image: string | null }>(p: T): T {
+  if (p.cover_image && OPTIMIZED_DEMO_COVERS[p.cover_image]) {
+    return { ...p, cover_image: OPTIMIZED_DEMO_COVERS[p.cover_image] };
+  }
+  return p;
+}
+
 export const getSiteData = createServerFn({ method: "GET" }).handler(async () => {
   const sb = publicClient();
   const [settings, stats, social, count, slides, faqs] = await Promise.all([
@@ -81,7 +94,7 @@ export const listProjects = createServerFn({ method: "GET" }).handler(async () =
     .order("is_featured", { ascending: false })
     .order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
-  return (data ?? []) as unknown as PublicProject[];
+  return ((data ?? []) as unknown as PublicProject[]).map(normalizeProjectCover);
 });
 
 async function checkCanEmbed(url: string | null | undefined): Promise<boolean> {
@@ -120,7 +133,7 @@ export const getProject = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!project) throw notFound();
-    const p = project as unknown as PublicProject;
+    const p = normalizeProjectCover(project as unknown as PublicProject);
     const [{ data: images }, canEmbed] = await Promise.all([
       sb
         .from("project_images")
