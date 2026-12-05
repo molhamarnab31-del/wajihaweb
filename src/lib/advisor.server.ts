@@ -37,7 +37,7 @@ async function callGeminiNative(
   systemPrompt: string,
   need: string,
 ): Promise<string> {
-  const model = process.env["AI_MODEL"]?.trim() || "gemini-2.5-flash";
+  const model = process.env["AI_MODEL"]?.trim() || "gemini-3.5-flash-lite";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const res = await fetch(url, {
     method: "POST",
@@ -67,6 +67,76 @@ async function callGeminiNative(
   return text;
 }
 
+const KEYWORD_RULES: { slug: string; pattern: RegExp; reason: string }[] = [
+  {
+    slug: "store",
+    pattern: /متجر|بيع|منتج|سلة|دفع|شحن|ملابس|عطور|تسوق|اونلاين|أونلاين|كافتيريا|مطعم|كافيه|منيو|طلب/i,
+    reason: "تتيح لك عرض منتجاتك أو قائمتك واستقبال الطلبات والدفع أونلاين بسهولة.",
+  },
+  {
+    slug: "web",
+    pattern: /موقع|شركة|عقار|عيادة|مكتب|تعريفي|صفحة|منصة|كافتيريا|مطعم|كافيه|مشروع/i,
+    reason: "بناء موقع احترافي سريع ومتوافق مع الهاتف يعرض خدماتك ويجلب لك عملاء جدد.",
+  },
+  {
+    slug: "ui-ux",
+    pattern: /تصميم|واجهة|شكل|تجربة|مستخدم|هوية|حديث|احترافي/i,
+    reason: "تصميم واجهة عصرية وسهلة الاستخدام ترفع ثقة الزوار وتزيد معدل التحويل.",
+  },
+  {
+    slug: "mobile",
+    pattern: /تطبيق|جوال|موبايل|ايفون|آيفون|اندرويد|أندرويد|app/i,
+    reason: "تطوير تطبيق جوال سريع لأنظمة iOS و Android مرتبط بمشروعك.",
+  },
+  {
+    slug: "seo",
+    pattern: /سيو|جوجل|قوقل|بحث|تصدر|تصدّر|زيارات|ظهور|seo/i,
+    reason: "تحسين ظهور موقعك في الصفحة الأولى في جوجل وجلب عملاء مستهدفين يوميًا.",
+  },
+  {
+    slug: "ai",
+    pattern: /ذكاء|بوت|شات|رد آلي|تلقائي|أتمتة|ai/i,
+    reason: "دمج مساعد ذكي يرد على استفسارات عملائك على مدار الساعة ويحجز الطلبات.",
+  },
+  {
+    slug: "brand",
+    pattern: /شعار|لوجو|هوية|براند|بصرية/i,
+    reason: "بناء هوية بصرية وشعار احترافي يميز علامتك التجارية عن المنافسين.",
+  },
+  {
+    slug: "ads",
+    pattern: /اعلان|إعلان|حملة|تسويق|مبيعات|عملاء|ads/i,
+    reason: "إطلاق حملات إعلانية مستهدفة على جوجل لجلب عملاء فوريين لمشروعك.",
+  },
+];
+
+function fallbackSuggest(need: string, services: ServiceItem[]): AdvisorResult {
+  const known = new Set(services.map((s) => s.slug));
+  const picked: { slug: string; reason: string }[] = [];
+  for (const rule of KEYWORD_RULES) {
+    if (known.has(rule.slug) && rule.pattern.test(need)) {
+      picked.push({ slug: rule.slug, reason: rule.reason });
+      if (picked.length === 3) break;
+    }
+  }
+  if (!picked.length) {
+    for (const fallbackSlug of ["web", "ui-ux", "seo"]) {
+      if (known.has(fallbackSlug)) {
+        const rule = KEYWORD_RULES.find((r) => r.slug === fallbackSlug);
+        picked.push({
+          slug: fallbackSlug,
+          reason: rule?.reason ?? "خدمة أساسية لبناء حضور رقمي احترافي وسريع لمشروعك.",
+        });
+      }
+    }
+  }
+  return {
+    summary:
+      "بناءً على وصف مشروعك، هذه أنسب الخدمات لتأسيس حضور رقمي سريع ومهيأ لجذب العملاء في الإمارات والوطن العربي:",
+    items: picked.slice(0, 3),
+  };
+}
+
 export async function suggestServices(
   need: string,
   services: ServiceItem[],
@@ -76,23 +146,27 @@ export async function suggestServices(
   const openaiKey = process.env["OPENAI_API_KEY"]?.trim();
   const customKey = process.env["AI_API_KEY"]?.trim();
 
-  if (geminiKey) {
-    const text = await callGeminiNative(geminiKey, systemPrompt, need);
-    return parseAdvisorJson(text, services);
+  try {
+    if (geminiKey) {
+      const text = await callGeminiNative(geminiKey, systemPrompt, need);
+      return parseAdvisorJson(text, services);
+    }
+
+    if (customKey || openaiKey) {
+      const apiKey = (customKey || openaiKey)!;
+      const baseURL = customKey ? process.env["AI_BASE_URL"]?.trim() : undefined;
+      const modelId = process.env["AI_MODEL"]?.trim() || "gpt-4o-mini";
+      const provider = createOpenAI({ apiKey, ...(baseURL ? { baseURL } : {}) });
+      const { text } = await generateText({
+        model: provider.chat(modelId),
+        system: systemPrompt,
+        prompt: need,
+      });
+      return parseAdvisorJson(text, services);
+    }
+  } catch (err) {
+    console.error("[Advisor] AI provider failed, using smart fallback:", err);
   }
 
-  if (customKey || openaiKey) {
-    const apiKey = (customKey || openaiKey)!;
-    const baseURL = customKey ? process.env["AI_BASE_URL"]?.trim() : undefined;
-    const modelId = process.env["AI_MODEL"]?.trim() || "gpt-4o-mini";
-    const provider = createOpenAI({ apiKey, ...(baseURL ? { baseURL } : {}) });
-    const { text } = await generateText({
-      model: provider.chat(modelId),
-      system: systemPrompt,
-      prompt: need,
-    });
-    return parseAdvisorJson(text, services);
-  }
-
-  throw new Error("CONFIG");
+  return fallbackSuggest(need, services);
 }
