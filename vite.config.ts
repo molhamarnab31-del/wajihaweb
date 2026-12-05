@@ -6,7 +6,26 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// On Vercel, the Supabase integration injects SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY
+// without the VITE_ prefix. Forward them into client build env when VITE_* are unset.
+const vercelSupabaseDefine: Record<string, string> = {};
+if (process.env["VERCEL"] && process.env["SUPABASE_URL"] && !process.env["VITE_SUPABASE_URL"]) {
+  vercelSupabaseDefine["import.meta.env.VITE_SUPABASE_URL"] = JSON.stringify(
+    process.env["SUPABASE_URL"],
+  );
+}
+if (
+  process.env["VERCEL"] &&
+  process.env["SUPABASE_PUBLISHABLE_KEY"] &&
+  !process.env["VITE_SUPABASE_PUBLISHABLE_KEY"]
+) {
+  vercelSupabaseDefine["import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY"] = JSON.stringify(
+    process.env["SUPABASE_PUBLISHABLE_KEY"],
+  );
+}
+
 export default defineConfig({
+  vite: Object.keys(vercelSupabaseDefine).length ? { define: vercelSupabaseDefine } : undefined,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
