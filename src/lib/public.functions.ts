@@ -84,6 +84,30 @@ export const listProjects = createServerFn({ method: "GET" }).handler(async () =
   return (data ?? []) as unknown as PublicProject[];
 });
 
+async function checkCanEmbed(url: string | null | undefined): Promise<boolean> {
+  if (!url) return false;
+  if (url.startsWith("/")) return true;
+  if (!/^https?:\/\//i.test(url)) return false;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    const res = await fetch(url, {
+      method: "HEAD",
+      redirect: "follow",
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    const xfo = (res.headers.get("x-frame-options") ?? "").toUpperCase();
+    if (xfo.includes("DENY") || xfo.includes("SAMEORIGIN")) return false;
+    const csp = (res.headers.get("content-security-policy") ?? "").toLowerCase();
+    const fa = csp.match(/frame-ancestors\s+([^;]+)/)?.[1] ?? "";
+    if (fa && !fa.includes("*") && !fa.includes("wajihaweb.com")) return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
+
 export const getProject = createServerFn({ method: "GET" })
   .validator((d) => z.object({ slug: z.string().min(1).max(200) }).parse(d))
   .handler(async ({ data }) => {
@@ -97,12 +121,15 @@ export const getProject = createServerFn({ method: "GET" })
     if (error) throw new Error(error.message);
     if (!project) throw notFound();
     const p = project as unknown as PublicProject;
-    const { data: images } = await sb
-      .from("project_images")
-      .select("id,image_url,sort_order")
-      .eq("project_id", p.id)
-      .order("sort_order");
-    return { project: p, images: images ?? [] };
+    const [{ data: images }, canEmbed] = await Promise.all([
+      sb
+        .from("project_images")
+        .select("id,image_url,sort_order")
+        .eq("project_id", p.id)
+        .order("sort_order"),
+      checkCanEmbed(p.website_url),
+    ]);
+    return { project: p, images: images ?? [], canEmbed };
   });
 
 const SERVICE_FIELDS =

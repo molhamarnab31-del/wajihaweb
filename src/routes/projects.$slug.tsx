@@ -171,7 +171,12 @@ function ProjectPage() {
       </section>
 
       {p.website_url ? (
-        <LiveDevicePreview url={p.website_url} title={p.title} coverImage={p.cover_image} />
+        <LiveDevicePreview
+          url={p.website_url}
+          title={p.title}
+          coverImage={p.cover_image}
+          canEmbed={data.canEmbed}
+        />
       ) : p.cover_image ? (
         <section className="container-x mt-10">
           <div className="overflow-hidden rounded-[2rem] border border-border bg-muted shadow-card">

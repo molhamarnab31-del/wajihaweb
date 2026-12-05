@@ -7,10 +7,12 @@ export function LiveDevicePreview({
   url,
   title,
   coverImage,
+  canEmbed = true,
 }: {
   url: string;
   title: string;
   coverImage?: string | null;
+  canEmbed?: boolean;
 }) {
   const [mode, setMode] = useState<Mode>("desktop");
   const [frameKey, setFrameKey] = useState(0);
@@ -109,13 +111,38 @@ export function LiveDevicePreview({
               LIVE DESKTOP
             </span>
           </div>
-          <iframe
-            key={`desktop-${frameKey}`}
-            src={url}
-            title={`معاينة كمبيوتر لمشروع ${title}`}
-            className="h-[680px] w-full bg-white"
-            loading="lazy"
-          />
+          {canEmbed ? (
+            <iframe
+              key={`desktop-${frameKey}`}
+              src={url}
+              title={`معاينة كمبيوتر لمشروع ${title}`}
+              className="h-[680px] w-full bg-white"
+              loading="lazy"
+            />
+          ) : (
+            <div className="relative bg-[#0f141e]">
+              {coverImage && (
+                <img
+                  src={coverImage}
+                  alt={title}
+                  className="max-h-[680px] w-full object-cover object-top"
+                />
+              )}
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-t from-[#0b1019] via-[#0b1019]/90 to-transparent px-6 pt-16 pb-6">
+                <p className="text-sm text-white/85">
+                  هذا الموقع محمي بإعدادات أمان تمنع العرض داخل إطار خارجي — افتحه مباشرة لتجربته كاملًا.
+                </p>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-lg transition-transform hover:-translate-y-0.5"
+                >
+                  افتح الموقع الحي الآن <ExternalLink className="size-4" />
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -126,14 +153,39 @@ export function LiveDevicePreview({
             <div className="mx-auto mb-2 flex h-6 w-28 items-center justify-center rounded-full bg-black">
               <span className="size-2 rounded-full bg-[#1a2438]" />
             </div>
-            <div className="overflow-hidden rounded-[2.25rem] border border-white/10 bg-white">
-              <iframe
-                key={`mobile-${frameKey}`}
-                src={url}
-                title={`معاينة هاتف لمشروع ${title}`}
-                className="h-[720px] w-full bg-white"
-                loading="lazy"
-              />
+            <div className="overflow-hidden rounded-[2.25rem] border border-white/10 bg-[#0f141e]">
+              {canEmbed ? (
+                <iframe
+                  key={`mobile-${frameKey}`}
+                  src={url}
+                  title={`معاينة هاتف لمشروع ${title}`}
+                  className="h-[720px] w-full bg-white"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="relative flex h-[640px] flex-col justify-between bg-[#0f141e]">
+                  {coverImage && (
+                    <img
+                      src={coverImage}
+                      alt={title}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1019] via-[#0b1019]/95 to-transparent p-5 text-center">
+                    <p className="text-xs leading-relaxed text-white/80">
+                      الموقع محمي ضد التضمين الخارجي — اضغط بالأسفل لفتحه وتجربته مباشرة.
+                    </p>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground"
+                    >
+                      افتح الموقع الحي <ExternalLink className="size-3.5" />
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
             {/* Home indicator */}
             <div className="mx-auto mt-2.5 h-1 w-28 rounded-full bg-white/25" />
