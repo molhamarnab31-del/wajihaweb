@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { ogImageMeta } from "@/lib/seo";
 
 /**
  * Optional integrations. Both stay inert until the IDs exist in the build
@@ -99,6 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "ar_AE" },
       { property: "og:locale:alternate", content: "ar_AR" },
       { property: "og:site_name", content: "واجهة" },
+      ...ogImageMeta(),
     ],
     links: [
       { rel: "stylesheet", href: appCss },

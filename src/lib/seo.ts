@@ -9,7 +9,7 @@ import { absoluteUrl, SITE_URL } from "./site-url";
  */
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const DEFAULT_OG_IMAGE = absoluteUrl("/og-image.png");
+export const DEFAULT_OG_IMAGE = absoluteUrl("/og-share.jpg");
 
 /** Target markets: UAE primary focus + broader Arab world. */
 export const AREA_SERVED: JsonLdNode[] = [
@@ -20,15 +20,21 @@ export const AREA_SERVED: JsonLdNode[] = [
   { "@type": "Place", name: "الوطن العربي" },
 ];
 
-/** Default Open Graph & Twitter image tags for social sharing and brand CTR. */
-export function ogImageMeta(imageUrl?: string | null, alt = "واجهة — تصميم وتطوير مواقع ومتاجر إلكترونية في الإمارات والوطن العربي") {
+/** Default Open Graph & Twitter image tags for social sharing (WhatsApp, X, LinkedIn, Facebook). */
+export function ogImageMeta(
+  imageUrl?: string | null,
+  alt = "واجهة — تصميم وتطوير مواقع ومتاجر إلكترونية في الإمارات والوطن العربي",
+) {
   const url = imageUrl?.trim()
     ? imageUrl.startsWith("http")
       ? imageUrl
       : absoluteUrl(imageUrl)
     : DEFAULT_OG_IMAGE;
+  const mime = url.endsWith(".png") ? "image/png" : url.endsWith(".webp") ? "image/webp" : "image/jpeg";
   return [
     { property: "og:image", content: url },
+    { property: "og:image:secure_url", content: url },
+    { property: "og:image:type", content: mime },
     { property: "og:image:alt", content: alt },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
