@@ -9,7 +9,7 @@ import { waLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { socialMeta } from "./SocialIcon";
 import logoUrl from "@/assets/logo.png";
-import logoLightUrl from "@/assets/logo-light.png";
+import logoLightUrl from "@/assets/logo-light.webp";
 
 const NAV = [
   { to: "/", label: "الرئيسية" },

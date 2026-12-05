@@ -6,43 +6,49 @@ const VIDEO_FALLBACK_MS = 11_000;
 const DESKTOP_VIDEO = "/hero/hero-desktop.mp4";
 
 type Slide =
-  | { kind: "video"; src: string; poster: string; label: string }
-  | { kind: "image"; src: string; alt: string; label: string };
+  | { kind: "video"; src: string; poster: string; posterSm: string; label: string }
+  | { kind: "image"; src: string; smSrc: string; alt: string; label: string };
 
 const SLIDES: Slide[] = [
   {
     kind: "video",
     src: "/hero/hero.mp4",
     poster: "/hero/slide-1.webp",
+    posterSm: "/hero/slide-1-sm.webp",
     label: "فيديو: تطوير المواقع والمتاجر الإلكترونية",
   },
   {
     kind: "image",
     src: "/hero/slide-1.webp",
+    smSrc: "/hero/slide-1-sm.webp",
     alt: "نصمّم مواقع يفتخر أصحابها بإرسال رابطها",
     label: "تصميم مواقع",
   },
   {
     kind: "image",
     src: "/hero/slide-2.webp",
+    smSrc: "/hero/slide-2-sm.webp",
     alt: "تصدّر نتائج البحث واجعل موقعك خيارهم الأول",
     label: "تحسين نتائج البحث",
   },
   {
     kind: "image",
     src: "/hero/slide-3.webp",
+    smSrc: "/hero/slide-3-sm.webp",
     alt: "تطبيقات هواتف ذكية تواكب طموحك",
     label: "تصميم تطبيقات",
   },
   {
     kind: "image",
     src: "/hero/slide-4.webp",
+    smSrc: "/hero/slide-4-sm.webp",
     alt: "ضع نشاطك التجاري على الخارطة",
     label: "عمل نشاط تجاري",
   },
   {
     kind: "image",
     src: "/hero/slide-5.webp",
+    smSrc: "/hero/slide-5-sm.webp",
     alt: "أتمت أعمالك وتواصل مع عملائك على مدار الساعة",
     label: "عمل بوتات",
   },
@@ -93,7 +99,7 @@ export function HeroShowcase() {
     const start = () => {
       if (started) return;
       started = true;
-      timer = window.setTimeout(() => setVideoReady(true), 1200);
+      timer = window.setTimeout(() => setVideoReady(true), 3500);
     };
 
     if (document.readyState === "complete") {
@@ -175,34 +181,40 @@ export function HeroShowcase() {
           return (
             <div key={slide.src} className="hp-show-slide" data-active={isCurrent}>
               {slide.kind === "video" ? (
-                isCurrent && mounted && videoReady ? (
-                  <video
-                    key={desktop ? "desktop" : "mobile"}
-                    ref={videoRef}
-                    src={desktop ? DESKTOP_VIDEO : slide.src}
-                    poster={slide.poster}
-                    muted
-                    playsInline
-                    autoPlay
-                    preload="auto"
-                    aria-label={slide.label}
-                    onEnded={() => go(1)}
-                    onError={() => go(1)}
-                  />
-                ) : (
+                <>
                   <img
-                    src={slide.poster}
+                    src={slide.posterSm}
+                    srcSet={`${slide.posterSm} 760w, ${slide.poster} 1200w`}
+                    sizes="(max-width: 768px) 100vw, 1200px"
                     alt="تصميم وتطوير مواقع ومتاجر إلكترونية احترافية في الإمارات والوطن العربي — واجهة"
                     width={1200}
                     height={670}
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="sync"
                     draggable={false}
                   />
-                )
+                  {isCurrent && mounted && videoReady ? (
+                    <video
+                      key={desktop ? "desktop" : "mobile"}
+                      ref={videoRef}
+                      src={desktop ? DESKTOP_VIDEO : slide.src}
+                      poster={desktop ? slide.poster : slide.posterSm}
+                      muted
+                      playsInline
+                      autoPlay
+                      preload="auto"
+                      aria-label={slide.label}
+                      className="absolute inset-0"
+                      onEnded={() => go(1)}
+                      onError={() => go(1)}
+                    />
+                  ) : null}
+                </>
               ) : shouldLoadImage ? (
                 <img
-                  src={slide.src}
+                  src={slide.smSrc}
+                  srcSet={`${slide.smSrc} 760w, ${slide.src} 1200w`}
+                  sizes="(max-width: 768px) 100vw, 1200px"
                   alt={slide.alt}
                   width={1200}
                   height={670}

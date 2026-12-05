@@ -136,7 +136,17 @@ export const Route = createFileRoute("/")({
         ...ogImageMeta(undefined, TITLE),
         { property: "og:url", content: absoluteUrl("/") },
       ],
-      links: [{ rel: "canonical", href: absoluteUrl("/") }],
+      links: [
+        { rel: "canonical", href: absoluteUrl("/") },
+        {
+          rel: "preload",
+          as: "image",
+          href: "/hero/slide-1-sm.webp",
+          imageSrcSet: "/hero/slide-1-sm.webp 760w, /hero/slide-1.webp 1200w",
+          imageSizes: "(max-width: 768px) 100vw, 1200px",
+          fetchPriority: "high",
+        } as Record<string, string>,
+      ],
       scripts: [
         jsonLdScript(
           org,
